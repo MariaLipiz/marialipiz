@@ -1,12 +1,5 @@
 import NewsletterForm from "../Components/NewsletterForm";
-import ResourceAnchor from "../Components/ResourceAnchor";
 import SiteFooter from "../Components/SiteFooter";
-
-const resources = [
-  { number: "01", type: "Calculadora", title: "¿Cuánto cobras realmente por hora?" },
-  { number: "02", type: "Plantilla", title: "De clases sueltas a una cuota mensual" },
-  { number: "03", type: "Guía", title: "Qué clases podrías pasar a grupo" },
-];
 
 export default function Home() {
   return (
@@ -15,16 +8,23 @@ export default function Home() {
         <section className="hero-section" aria-labelledby="headline">
           <div className="contenedor hero-content">
             <div className="offer">
-              <h1 className="titulo-h1" id="headline">
-                <span className="headline-line">Tienes <span className="resaltado-azul-pastel">alumnos,</span></span>
-                <span className="headline-line">pero no tienes <span className="resaltado-rojo-pastel">estabilidad</span>.</span>
-              </h1>
-              <p className="texto intro">
-                Tus alumnos te cancelan horas que ya no puedes ocupar, llega el verano y tus ingresos caen en picado, y entre clases, correcciones y mensajes echas mas horas que un reloj.
-              </p>
-              <p className="texto intro intro-emphasis">
-                Apúntate abajo y recibe gratis la guía en la que explico <strong> cómo conseguir ingresos estables sin seguir llenando tu agenda y sin cancelaciones👇</strong>
-              </p>
+              <p className="hero-eyebrow">ACCESO INMEDIATO · 100 % GRATIS</p>
+              <div className="hero-copy">
+                <h1 className="titulo-h1" id="headline">
+                  <span className="hero-copy-line">Accede al paso a paso que me ha</span>
+                  <span className="hero-copy-line">
+                    permitido ganar <span className="resaltado-azul-pastel">4.000 € al mes estables</span>
+                  </span>
+                  <span className="hero-copy-line">con clases online.</span>
+                </h1>
+                <p className="texto intro">
+                  <span className="hero-copy-line">Sin quedarme a cero en verano. Sin trabajar hasta las 10 de la noche.</span>
+                  <span className="hero-copy-line">
+                    Cobrando por adelantado. Con todos los recursos para que empieces hoy mismo.
+                  </span>
+                </p>
+              </div>
+              
               <NewsletterForm />
             </div>
           </div>

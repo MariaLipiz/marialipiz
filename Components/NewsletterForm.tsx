@@ -64,7 +64,7 @@ export default function NewsletterForm() {
         <span>Acepto la política de privacidad</span>
       </label>
       <button className="boton-principal" type="submit" disabled={state === "submitting" || state === "success"}>
-        {state === "submitting" ? "Enviando…" : state === "success" ? "Solicitud enviada" : "Envíame la guía →"}
+        {state === "submitting" ? "Enviando…" : state === "success" ? "Solicitud enviada" : "Quiero la carpeta de recursos →"}
       </button>
       <p className="texto-pequeno form-feedback" role="status" aria-live="polite" data-state={state}>
         {message}
