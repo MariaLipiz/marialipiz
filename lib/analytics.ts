@@ -10,7 +10,7 @@ declare global {
 }
 
 function analyticsEnabled() {
-  return process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === "true";
+  return process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED !== "false";
 }
 
 function getUtmParams(): AnalyticsParams {
@@ -65,6 +65,7 @@ export function hasRecordedNewsletterEvent(eventName: "form_start" | "generate_l
 }
 
 export function recordNewsletterEvent(eventName: "form_start" | "generate_lead") {
+  if (!analyticsEnabled() || typeof window === "undefined") return false;
   if (hasRecordedNewsletterEvent(eventName)) return false;
   try {
     window.sessionStorage.setItem(`analytics:${eventName}:${NEWSLETTER_FORM_ID}`, "1");

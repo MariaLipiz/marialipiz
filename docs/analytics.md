@@ -4,7 +4,7 @@ La web conserva el contenedor GTM existente (`GTM-57BPSZD4`) como única instala
 
 ## Variables de Vercel
 
-Configura `NEXT_PUBLIC_ANALYTICS_ENABLED=true` únicamente en el entorno **Production** de Vercel. No la configures en Preview ni Development. El ID actual del contenedor sigue en el código porque el proyecto no contiene un ID de medición GA4 separado: la propiedad y su medición se seleccionan dentro de GTM.
+La aplicación carga GTM en builds de producción por defecto; `NEXT_PUBLIC_ANALYTICS_ENABLED=false` lo desactiva explícitamente. No se carga en Development. En Vercel, configura esa variable como `false` en Preview si necesitas aislar esos datos. El ID actual del contenedor sigue en el código porque el proyecto no contiene un ID de medición GA4 separado: la propiedad y su medición se seleccionan dentro de GTM.
 
 Las variables existentes `CAMPAIGN_MONITOR_API_KEY` y `CAMPAIGN_MONITOR_LIST_ID` deben seguir siendo variables privadas de servidor.
 

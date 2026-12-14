@@ -11,7 +11,11 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const analyticsEnabled = process.env.NEXT_PUBLIC_ANALYTICS_ENABLED === "true";
+// Analytics is enabled for production builds unless explicitly disabled. This
+// keeps a missing Vercel variable from silently removing GTM from the live site
+// while still keeping local development and opt-out deployments disabled.
+const analyticsEnabled =
+  process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED !== "false";
 
 export const metadata: Metadata = {
   title: "María Lipiz · Recursos gratis para profes particulares",
