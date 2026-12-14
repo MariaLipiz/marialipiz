@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Script from "next/script";
+import { Suspense } from "react";
 import Header from "../Components/Header";
 import Analytics from "../Components/Analytics";
 import "./globals.css";
@@ -63,7 +64,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </>
         ) : null}
         <Header />
-        <Analytics />
+        <Suspense fallback={null}>
+          <Analytics />
+        </Suspense>
         {children}
       </body>
     </html>
