@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
+import { recordNewsletterEvent } from "../lib/analytics";
 
 type SubmissionState = "idle" | "submitting" | "success" | "error";
 
@@ -11,6 +12,10 @@ export default function NewsletterForm() {
   const [consent, setConsent] = useState(false);
   const [state, setState] = useState<SubmissionState>("idle");
   const [message, setMessage] = useState("");
+
+  function handleFormStart() {
+    recordNewsletterEvent("form_start");
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,6 +31,7 @@ export default function NewsletterForm() {
       });
       const result: { message?: string; error?: string } = await response.json();
       if (!response.ok) throw new Error(result.error || "No se ha podido completar el envío. Inténtalo de nuevo.");
+      recordNewsletterEvent("generate_lead");
       router.push("/confirma-tu-email");
     } catch (error) {
       setState("error");
@@ -34,7 +40,7 @@ export default function NewsletterForm() {
   }
 
   return (
-    <form className="newsletter-form" onSubmit={handleSubmit}>
+    <form className="newsletter-form" onSubmit={handleSubmit} onFocus={handleFormStart}>
       
       <div className="email-field">
         <label className="email-label" htmlFor="formulario-recursos">Tu email</label>
