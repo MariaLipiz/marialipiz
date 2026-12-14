@@ -12,7 +12,7 @@ const inter = Inter({
 });
 
 // Analytics is enabled for production builds unless explicitly disabled. This
-// keeps a missing Vercel variable from silently removing GTM from the live site
+// keeps a missing Vercel variable from silently removing GA4 from the live site
 // while still keeping local development and opt-out deployments disabled.
 const analyticsEnabled =
   process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_ANALYTICS_ENABLED !== "false";
@@ -40,31 +40,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               dangerouslySetInnerHTML={{
                 __html: `
                   window.dataLayer = window.dataLayer || [];
-                  function gtag(){dataLayer.push(arguments);}
-                  gtag('consent', 'default', {
+                  window.gtag = function(){window.dataLayer.push(arguments);};
+                  window.gtag('consent', 'default', {
                     analytics_storage: 'denied',
                     ad_storage: 'denied',
                     ad_user_data: 'denied',
                     ad_personalization: 'denied',
                     wait_for_update: 500
                   });
+                  window.gtag('js', new Date());
+                  window.gtag('config', 'G-T2WN0WPLZ5', { send_page_view: false });
                 `,
               }}
             />
             <Script
-              id="google-tag-manager"
+              id="google-analytics"
               strategy="afterInteractive"
-              src="https://www.googletagmanager.com/gtm.js?id=GTM-57BPSZD4"
+              src="https://www.googletagmanager.com/gtag/js?id=G-T2WN0WPLZ5"
             />
-            <noscript>
-              <iframe
-                src="https://www.googletagmanager.com/ns.html?id=GTM-57BPSZD4"
-                height="0"
-                width="0"
-                style={{ display: "none", visibility: "hidden" }}
-                title="Google Tag Manager"
-              />
-            </noscript>
           </>
         ) : null}
         <Header />

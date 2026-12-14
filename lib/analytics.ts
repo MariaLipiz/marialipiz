@@ -5,7 +5,8 @@ type AnalyticsParams = Record<string, string | number | boolean | undefined>;
 
 declare global {
   interface Window {
-    dataLayer?: Array<Record<string, unknown>>;
+    dataLayer?: Array<Record<string, unknown> | IArguments>;
+    gtag?: (...args: unknown[]) => void;
   }
 }
 
@@ -45,6 +46,7 @@ export function pushAnalyticsEvent(eventName: string, params: AnalyticsParams = 
     event: eventName,
     ...params,
   });
+  window.gtag?.("event", eventName, params);
 }
 
 export function pushNewsletterEvent(eventName: "form_start" | "generate_lead") {
