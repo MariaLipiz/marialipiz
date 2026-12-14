@@ -32,6 +32,9 @@ export default function NewsletterForm() {
       const result: { message?: string; error?: string } = await response.json();
       if (!response.ok) throw new Error(result.error || "No se ha podido completar el envío. Inténtalo de nuevo.");
       recordNewsletterEvent("generate_lead");
+      // Next.js preserves this form's state when returning from confirmation.
+      // Do not leave it permanently disabled as "submitting" after success.
+      setState("idle");
       router.push("/confirma-tu-email");
     } catch (error) {
       setState("error");

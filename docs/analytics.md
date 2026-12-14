@@ -10,7 +10,7 @@ Las variables existentes `CAMPAIGN_MONITOR_API_KEY` y `CAMPAIGN_MONITOR_LIST_ID`
 
 ## Eventos
 
-- `page_view`: se envía desde el App Router tanto en la carga inicial como en navegaciones client-side; `send_page_view=false` evita el envío automático duplicado de `gtag.js`.
+- `page_view`: se envía desde el App Router tanto en la carga inicial como en navegaciones client-side; `send_page_view=false` desactiva el envío del comando `config`, pero no los eventos de historial de la medición mejorada de GA4.
 - `session_start`: evento automático de GA4; no se fuerza desde React.
 - `form_start`: primera interacción con el formulario, una vez por pestaña.
 - `generate_lead`: solo después de recibir una respuesta 2xx de `/api/newsletter`, una vez por pestaña; incluye `form_id=newsletter_recursos` y `lead_magnet=paso_a_paso_4000`.
@@ -20,7 +20,24 @@ Los eventos se envían directamente con `gtag('event', ...)` y también se dejan
 
 ## Consentimiento
 
-Antes de cargar GA4 se establece Consent Mode v2 con `analytics_storage`, `ad_storage`, `ad_user_data` y `ad_personalization` en `denied`. Un banner/CMP debe ejecutar la actualización Consent Mode a `granted` cuando el usuario acepte analítica. En el código de la web no hay un CMP identificable, por lo que mientras no se actualice, GA4 debe permanecer bloqueado.
+La instalación establece `analytics_storage=granted` por defecto para medir la conversión sin mostrar un banner adicional. La publicidad permanece desactivada (`ad_storage`, `ad_user_data` y `ad_personalization` siguen en `denied`). Esta configuración debe ser coherente con la política de cookies y la base legal aplicable al sitio.
+
+## Ajustes pendientes en la propiedad de GA4
+
+Las pruebas con Playwright MCP han detectado dos `page_view` en la carga inicial y dos `form_start` (uno manual con `form_id=newsletter_recursos` y otro automático). Para no duplicar los eventos manuales:
+
+1. En Administrar → Flujos de datos → flujo web de `G-T2WN0WPLZ5` → Medición mejorada → engranaje, desactivar **Interacciones con formularios**.
+2. En **Vistas de página** → opciones avanzadas, desactivar **Cambios de página basados en eventos del historial del navegador**. Mantener el envío manual del código.
+3. En Administrar → Eventos, marcar `generate_lead` como evento clave. Para medir sesiones convertidas, usar la tasa de eventos clave de sesión, seleccionando `generate_lead` y la página de destino `/`.
+4. Repetir la captura de red tras guardar: esperar exactamente un evento por visita, un `form_start` por pestaña y un `generate_lead` por pestaña después de un envío aceptado.
+
+No se han modificado esos ajustes de la cuenta desde este repositorio. Referencia: [medición manual de páginas de Google](https://developers.google.com/analytics/devguides/collection/ga4/views?technology=websites).
+
+## Verificación local sin banner
+
+Playwright MCP ha observado respuestas HTTP `204` del endpoint `g/collect` para `page_view`, `form_start` y `generate_lead`, con `tid=G-T2WN0WPLZ5`. El evento de lead también se recibió después de navegar a `/confirma-tu-email`. La respuesta de `/api/newsletter` se simuló en el navegador; estas pruebas no vuelven a realizar una suscripción real ni verifican la entrega del correo. Una respuesta `204` confirma la recepción de la petición, no el procesamiento o aparición en los informes de GA4. El cambio local sigue pendiente de despliegue y de verificación en producción.
+
+También se ha probado una respuesta de error `400`: no genera ningún `generate_lead`. Después de dos respuestas de éxito en la misma pestaña, se emite un único `generate_lead`. Se ha corregido y comprobado que «Vuelve a apuntarte» permite reutilizar el formulario, sin dejar el botón bloqueado en «Enviando…». Lint, TypeScript y build completados correctamente.
 
 ## Confirmación real
 
