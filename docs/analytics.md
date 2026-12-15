@@ -14,6 +14,7 @@ Las variables existentes `CAMPAIGN_MONITOR_API_KEY` y `CAMPAIGN_MONITOR_LIST_ID`
 - `session_start`: evento automático de GA4; no se fuerza desde React.
 - `form_start`: primera interacción con el formulario, una vez por pestaña.
 - `generate_lead`: solo después de recibir una respuesta 2xx de `/api/newsletter`, una vez por pestaña; incluye `form_id=newsletter_recursos` y `lead_magnet=paso_a_paso_4000`.
+- `calendly_click`: cada activación del CTA «AGENDA UNA LLAMADA CONMIGO» de `/confirmado`; incluye `link_url`, `link_text`, `page_path` y `lead_magnet`. El enlace abre Calendly en una pestaña nueva y no espera a GA4 para navegar. Mide interés (clics), no llamadas reservadas ni confirma por sí solo la suscripción del visitante.
 - `email_confirmed`: no se envía todavía. `/confirmado` es una página pública y su visita no prueba que Campaign Monitor haya confirmado el email.
 
 Los eventos se envían directamente con `gtag('event', ...)` y también se dejan en `dataLayer` para depuración.
