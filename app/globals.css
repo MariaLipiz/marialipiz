@@ -100,6 +100,12 @@ button, input { font: inherit; }
 .newsletter-form .campo-formulario { border: 1px solid var(--color-gris-borde); background: var(--color-blanco); color: var(--color-negro); }
 .newsletter-form .campo-formulario::placeholder { color: var(--color-gris-texto); }
 .newsletter-form .consent-row { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--color-gris-texto); font-size: 0.9rem; line-height: 1.5; cursor: pointer; }
+.phone-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.65rem; }
+.phone-number { display: flex; align-items: center; min-width: 0; gap: 0.4rem; }
+.phone-number input { min-width: 0; }
+.phone-fields select { font-family: inherit; }
+.newsletter-form .consent-row a { text-decoration: underline; }
+@media (max-width: 32rem) { .phone-fields { grid-template-columns: minmax(0, 1fr); } }
 .consent-row input { width: 18px; height: 18px; flex: 0 0 auto; margin: 0.1rem 0 0; accent-color: var(--color-ink); }
 .form-feedback { min-height: 1.5em; }
 .newsletter-form .form-feedback:empty { display: none; min-height: 0; }
