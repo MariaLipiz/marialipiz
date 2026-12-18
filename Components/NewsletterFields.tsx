@@ -6,14 +6,16 @@ import { recordNewsletterEvent } from "../lib/analytics";
 
 import { validateNewsletter } from "../lib/newsletter";
 
+import CountryPicker, { type CountryOption } from "./CountryPicker";
+
 type SubmissionState = "idle" | "submitting" | "success" | "error";
 
-type CountryOption = { code: string; name: string; prefix: string };
+
 
 export default function NewsletterFields({ countries }: { countries: CountryOption[] }) {
   const router = useRouter();
   const [state, setState] = useState<SubmissionState>("idle");
-  const [prefix, setPrefix] = useState("");
+  const [selected, setSelected] = useState<CountryOption>();
   const [message, setMessage] = useState("");
 
   function handleFormStart() {
@@ -31,7 +33,7 @@ export default function NewsletterFields({ countries }: { countries: CountryOpti
       phone: data.get("phone"), consent: data.get("consent") === "on",
     });
     if (!result.ok) {
-      const field = form.elements.namedItem(result.field);
+      const field = result.field === "country" ? form.querySelector("#newsletter-country") : form.elements.namedItem(result.field);
       if (field instanceof HTMLElement) field.focus();
       setState("error");
       setMessage(result.error);
@@ -73,16 +75,12 @@ export default function NewsletterFields({ countries }: { countries: CountryOpti
       <div>
         <label className="email-label" htmlFor="newsletter-phone">Tu teléfono / WhatsApp</label>
         <div className="phone-fields">
-          <select className="campo-formulario" name="country" aria-label="País del teléfono"
-            autoComplete="country" defaultValue="" required
-            onChange={(event) => setPrefix(countries.find(({ code }) => code === event.target.value)?.prefix ?? "")}>
-            <option value="" disabled>Selecciona país</option>
-            {countries.map(({ code, name, prefix }) => (
-              <option key={code} value={code}>{name} ({prefix})</option>
-            ))}
-          </select>
+          <CountryPicker countries={countries} selected={selected} onSelect={country => {
+            setSelected(country);
+            setMessage("");
+          }} />
           <div className="phone-number">
-            {prefix && <span aria-hidden="true">{prefix}</span>}
+            {selected && <span aria-hidden="true">{selected.prefix}</span>}
             <input className="campo-formulario" id="newsletter-phone" name="phone" type="tel"
             autoComplete="tel-national" inputMode="tel" placeholder="Número nacional" maxLength={64} required />
           </div>

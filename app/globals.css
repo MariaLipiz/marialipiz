@@ -100,12 +100,20 @@ button, input { font: inherit; }
 .newsletter-form .campo-formulario { border: 1px solid var(--color-gris-borde); background: var(--color-blanco); color: var(--color-negro); }
 .newsletter-form .campo-formulario::placeholder { color: var(--color-gris-texto); }
 .newsletter-form .consent-row { display: flex; align-items: flex-start; gap: 0.65rem; color: var(--color-gris-texto); font-size: 0.9rem; line-height: 1.5; cursor: pointer; }
-.phone-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.65rem; }
+.phone-fields { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.65rem; }
 .phone-number { display: flex; align-items: center; min-width: 0; gap: 0.4rem; }
 .phone-number input { min-width: 0; }
-.phone-fields select { font-family: inherit; }
+.country-autofill { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+.country-trigger { display: flex; align-items: center; justify-content: space-between; gap: .45rem; cursor: pointer; }
+.country-trigger .fi, .country-list .fi { font-size: 1.25rem; flex: none; border-radius: 2px; }
+.country-panel { position: absolute; inset: calc(100% + .35rem) 0 auto; z-index: 4; padding: .5rem; border: 1px solid var(--color-gris-borde); border-radius: 4px; background: var(--color-blanco); color: var(--color-negro); box-shadow: 0 4px 12px #0002; }
+.country-list { list-style: none; margin: .35rem 0 0; padding: 0; max-height: min(14rem, 35dvh); overflow-y: auto; overscroll-behavior: contain; }
+.country-list li { display: flex; align-items: center; gap: .55rem; padding: .55rem; min-height: 44px; cursor: pointer; }
+.country-list li[data-active="true"], .country-list li:hover { background: var(--color-gris-claro); }
+.country-list li span:last-child { color: var(--color-gris-texto); }
+.country-panel p { margin: .6rem; }
 .newsletter-form .consent-row a { text-decoration: underline; }
-@media (max-width: 32rem) { .phone-fields { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 32rem) { .newsletter-form .country-trigger { padding-inline: .5rem; } }
 .consent-row input { width: 18px; height: 18px; flex: 0 0 auto; margin: 0.1rem 0 0; accent-color: var(--color-ink); }
 .form-feedback { min-height: 1.5em; }
 .newsletter-form .form-feedback:empty { display: none; min-height: 0; }
