@@ -18,13 +18,14 @@ export async function POST(request: Request) {
   const validated = validateNewsletter(body);
   if (!validated.ok) return Response.json({ error: validated.error }, { status: 400 });
 
-  const result = await subscribeToCampaignMonitor(validated.subscriber);
+  const [result] = await Promise.all([
+    subscribeToCampaignMonitor(validated.subscriber),
+    saveResourceLead(validated.subscriber),
+  ]);
   if (!result.ok) {
     const status = result.reason === "configuration" ? 503 : 502;
-    return Response.json({ error: "No hemos podido procesar tu solicitud. Inténtalo de nuevo más tarde." }, { status });
+    return Response.json({ error: "No hemos podido tramitar tu suscripción por correo. Inténtalo de nuevo más tarde." }, { status });
   }
-
-  await saveResourceLead(validated.subscriber);
 
   return Response.json({ message: "Revisa tu correo. Si recibes un mensaje de confirmación, confirma tu email para completar el alta" });
 }
