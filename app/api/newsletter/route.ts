@@ -1,3 +1,4 @@
+import { saveResourceLead } from "../../../lib/lead-notion.server";
 import { subscribeToCampaignMonitor } from "../../../Components/campaign-monitor/subscribe.server";
 
 import { validateNewsletter } from "../../../lib/newsletter";
@@ -22,6 +23,8 @@ export async function POST(request: Request) {
     const status = result.reason === "configuration" ? 503 : 502;
     return Response.json({ error: "No hemos podido procesar tu solicitud. Inténtalo de nuevo más tarde." }, { status });
   }
+
+  await saveResourceLead(validated.subscriber);
 
   return Response.json({ message: "Revisa tu correo. Si recibes un mensaje de confirmación, confirma tu email para completar el alta" });
 }
